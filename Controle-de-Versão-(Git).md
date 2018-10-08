@@ -4,7 +4,7 @@ Esta página mostrará como funcionará o nosso sistema de versionamento de soft
 
 ***
 
-## O que é controle de versão e como aprender?
+## O que é controle de versão e onde aprender?
 
 Um **VCS** (Sistema de Controle de Versão) serve basicamente para controlar as versões de um projeto por meio do registro do histórico de desenvolvimento, o que facilita bastante o gerenciamento do andamento do trabalho. Para isso, uma série de recursos (comandos) são utilizados. O VCS que vamos utilizar é o mais famoso deles: o **Git**.
 
