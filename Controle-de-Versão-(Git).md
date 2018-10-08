@@ -14,7 +14,7 @@ Prossiga apenas quando estiver mais familiarizado com o Git.
 
 ## Padrões para o projeto
 
-Esta seção ainda está sendo feita. Mas é **muito** importante que vocês aprendam a como trabalhar com o Git e com o GitHub
+Esta seção ainda está sendo feita. Mas é **muito** importante que vocês já aprendam a como trabalhar com o Git e com o GitHub.
 
 ## Referências
 
