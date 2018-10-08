@@ -44,6 +44,8 @@ _Estrutura geral do projeto:_
 
 ![Estrutura geral do projeto](http://oi64.tinypic.com/wj7t42.jpg)
 
+_**OBS**: alguns arquivos estão com o nome verde ou azul devido à integração com o Git. Nomes de arquivo verdes indicam que ele foi adicionado e nomes azuis indicam que ele foi apenas modificado._
+
 A estrutura é semelhante ao que vocês já estão acostumados. O pacote padrão é o `br.cefetmg.staygreen` (é comum utilizar em projetos mais elaborados uma nomenclatura que possui o domínio em ordem reversa e o nome do projeto em seguida). No entanto, as classes não devem ser colocadas diretamente nesse pacote. A estrutura padrão é a seguinte:
 * `br.cefetmg.staygreen.servlet`: contém todas as servlets do projeto (é comum colocar "Servlet" como sufixo no nome das classes);
 * `br.cefetmg.staygreen.service`: neste pacote haverão as classes que fornecem algum tipo de serviço, isto é, uma funcionalidade que, apesar de ser independente dos servlets, tem uma relação com o projeto (tem um certo nível de dependência). Por exemplo, uma classe `VendaService` poderá fornecer métodos para a realização de qualquer tipo de venda no projeto (é independente do código das servlets); entretanto, essa classe é específica para este projeto, não podendo ser reaproveitada na maior parte das outras aplicações. Resumindo, os serviços são a lógica do programa;
