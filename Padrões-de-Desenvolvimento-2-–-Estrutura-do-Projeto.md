@@ -132,7 +132,7 @@ db.usuario = ${db.usuario}
 db.senha = ${db.senha}
 ```
 O que está dentro de `${...}` é substituído pelas propriedades do perfil, e a classe `SQLConnectionFactory` consegue criar a conexão devidamente.
-Caso o computador onde você está executando o projeto tenha outro nome de usuário, outra senha ou até uma URL diferente, basta criar um perfil (_exemplo: daniel-local_).
+Caso o computador onde você está executando o projeto tenha outro nome de usuário, outra senha ou até uma URL diferente, basta criar um perfil (_exemplo: daniel-local_). _**OBS:** é necessário construir novamente o projeto (clicando no martelo próximo ao botão de execução) para qualquer modificação no `pom.xml`_.
 
 ### Outras recomendações
 
