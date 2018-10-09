@@ -65,7 +65,7 @@ Como se pode perceber, já existem algumas classes no pacote `br.cefetmg.staygre
   * `update(Object)`: atualiza um registro de uma tabela baseado em um objeto;
   * `delete(int, Class)`: deleta um registro de uma tabela que possui um id determinado;
 
-**OBS**: É importante destacar novamente que as classes que representam tabelas precisam estar anotadas com `@Tabela`, indicando qual é a tabela no banco de dados a qual a classe ou objeto passado a esses métodos estão associados. As classes também precisam ter um atributo chamado `id`, análogo a um registro na tabela. É preferível declarar os atributos da classe utilizando apenas classes (não use `int`, por exemplo, mas sim `Integer`). O padrão a ser seguido é usar somente as classes para tipos primitivos (classes invólucro `Integer`, `Double`, etc), a classe `String` e a classe `Calendar` (não utilize `Date`, pois ela já está depreciada).
+**OBS**: É importante destacar novamente que as classes que representam tabelas precisam estar anotadas com `@Tabela`, indicando qual é a tabela no banco de dados a qual a classe ou objeto passado a esses métodos estão associados. As classes também precisam ter um atributo anotado com `@Id`, análogo ao id de um registro na tabela. É preferível declarar os atributos da classe utilizando apenas classes (não use `int`, por exemplo, mas sim `Integer`). O padrão a ser seguido é usar somente as classes para tipos primitivos (classes invólucro `Integer`, `Double`, etc), a classe `String` e a classe `Calendar` (não utilize `Date`, pois ela já está depreciada). Os atributos precisam ser os nomes exatamente como os das colunas da tabela do banco de dados, com exceção da chave primária (indicada pelo `@Id`).
 Um último método, chamado `getNomeTabela(Class)` retorna o nome da tabela baseado na classe passada como parâmetro. Caso não saiba, classes podem ser passadas como parâmetro através do membro `class`. Exemplo:
 ```java
 String tabela = SQL.getNomeTabela(Produtor.class);
@@ -77,7 +77,8 @@ package br.cefetmg.staygreen.table;
 @Tabela("produtor")
 public class Produtor {
   
-  private Long id; // Prefira usar classes em vez de tipos primitivos
+  @Id
+  private Long idProdutor; // Prefira usar classes em vez de tipos primitivos
   private String nome;
   // ...
 
