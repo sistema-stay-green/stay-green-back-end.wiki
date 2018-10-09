@@ -65,8 +65,10 @@ Como se pode perceber, já existem algumas classes no pacote `br.cefetmg.staygre
   * `update(Object)`: atualiza um registro de uma tabela baseado em um objeto;
   * `delete(int, Class)`: deleta um registro de uma tabela que possui um id determinado;
 
-**OBS**: É importante destacar novamente que as classes que representam tabelas precisam estar anotadas com `@Tabela`, indicando qual é a tabela no banco de dados a qual a classe ou objeto passado a esses métodos estão associados. As classes também precisam ter um atributo anotado com `@Id`, análogo ao id de um registro na tabela. É preferível declarar os atributos da classe utilizando apenas classes (não use `int`, por exemplo, mas sim `Integer`). O padrão a ser seguido é usar somente as classes para tipos primitivos (classes invólucro `Integer`, `Double`, etc), a classe `String` e a classe `Calendar` (não utilize `Date`, pois ela já está depreciada). Os atributos precisam ser os nomes exatamente como os das colunas da tabela do banco de dados, com exceção da chave primária (indicada pelo `@Id`).
-Um último método, chamado `getNomeTabela(Class)` retorna o nome da tabela baseado na classe passada como parâmetro. Caso não saiba, classes podem ser passadas como parâmetro através do membro `class`. Exemplo:
+### Um pouco mais sobre a representação de tabelas
+
+É importante destacar novamente que as classes que representam tabelas **precisam** estar anotadas com `@Tabela`, indicando qual é a tabela no banco de dados a qual a classe ou objeto passado a esses métodos estão associados (exemplos a seguir). As classes também precisam ter um atributo anotado com `@Id`, análogo ao id de um registro na tabela. É preferível declarar os atributos da classe utilizando apenas classes (não use `int`, por exemplo, mas sim `Integer`). O padrão a ser seguido é usar somente as classes para tipos primitivos (classes invólucro `Integer`, `Double`, etc), a classe `String` e a classe `Calendar` (não utilize `Date`, pois ela já está depreciada). Todos os atributos precisam ter os nomes exatamente como os das colunas da tabela do banco de dados.
+Um último método da classe SQL, chamado `getNomeTabela(Class)` retorna o nome da tabela baseado na classe passada como parâmetro. Caso não saiba, classes podem ser passadas como parâmetro através do membro `class`. Exemplo:
 ```java
 String tabela = SQL.getNomeTabela(Produtor.class);
 ```
@@ -80,7 +82,46 @@ public class Produtor {
   @Id
   private Long idProdutor; // Prefira usar classes em vez de tipos primitivos
   private String nome;
-  // ...
+  private int idade;
+  
+  // Construtor:
+  public Produtor(Long idProdutor, String nome, int idade) {
+    // ...
+  }
+
+  /* Métodos da classe... */
+
+}
+```
+Note que cada objeto dessas classes anotadas com `@Tabela` representa uma linha da tabela associada. Nesse exemplo, cada objeto da classe _Produtor_ representa uma linha da tabela "produtor". Os métodos da classe SQL reconhecem isso e realizam devidamente a operação. Caso o objeto ou classe informados não sejam válidos (não tenham as anotações), uma exceção será lançada. É preciso lembrar que os objetos dessa classe, ao representar linhas, agem como "objetos de transporte". Isso significa que nem sempre você irá preencher todos os campos do objeto; tudo dependerá do que você estiver querendo fazer. Por exemplo, o id pode ser irrelevante ao inserir um dado, já que é calculado automaticamente, porém é de extrema importância para o update de alguma linha. Outro exemplo é caso você deseje atualizar somente uma coluna de um registro, não se importando com os outros campos, que são deixados como `null`). Veja um exemplo de uso dos métodos estáticos de SQL:
+```java
+public class AlgumaClasse {
+
+  public void algumMetodo() {
+
+    // Inserindo um registro na tabela:
+    SQL.insert(new Produtor(null, "Maurício", 57)); // nesse caso, informar o id é irrelevante
+    SQL.insert(new Produtor(null, "Geraldo", 62));
+    SQL.insert(new Produtor("Rosália", 59));
+
+    // Fazendo o update de algum registro:
+    SQL.update(new Produtor(2, null, 65)); // atualiza apenas a idade do registro com
+                                           // id = 2 (Geraldo, nesse caso)
+    SQL.update(new Produtor(1, "Marcos", null)); // atualiza apenas o nome do registro
+                                           // com id = 2 (Maurício)
+
+    // Deletando registros:
+    SQL.delete(3, Produtor.class); // deleta o registro com id = 3 (Rosália) da
+                                   // tabela associada à classe Produtor
+    
+    // Recuperando todos os registros:
+    List<Produtor> produtores = SQL.getRegistros(Produtor.class);
+
+    // Realizando query genérica:
+    ResultSet resultado = SQL.query("SELECT * FROM "
+        + SQL.getNomeTabela(Produtor.class) + " WHERE idade >= 60");
+    
+  }
 
 }
 ```
