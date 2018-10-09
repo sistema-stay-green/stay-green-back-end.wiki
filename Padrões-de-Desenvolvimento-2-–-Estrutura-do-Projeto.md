@@ -84,7 +84,8 @@ public class Produtor {
   private String nome;
   private int idade;
   
-  // Construtor:
+  /* Recomendo que sempre crie um construtor em que seja possível informar
+   * todos os atributos da classe, pois facilitará o uso futuro: */
   public Produtor(Long idProdutor, String nome, int idade) {
     // ...
   }
@@ -102,7 +103,7 @@ public class AlgumaClasse {
     // Inserindo um registro na tabela:
     SQL.insert(new Produtor(null, "Maurício", 57)); // nesse caso, informar o id é irrelevante
     SQL.insert(new Produtor(null, "Geraldo", 62));
-    SQL.insert(new Produtor("Rosália", 59));
+    SQL.insert(new Produtor(null, "Rosália", 59));
 
     // Fazendo o update de algum registro:
     SQL.update(new Produtor(2, null, 65)); // atualiza apenas a idade do registro com
