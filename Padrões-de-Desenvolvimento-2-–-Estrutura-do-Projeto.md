@@ -184,8 +184,8 @@ A maior parte operações com o banco de dados serão feitas, como você já pô
 Entretanto, para a **criação de tabelas** e **inserção de dados predefinidos** (qualquer coisa que já era para estar no banco de dados desde o início), vai ser essencial colocar os comandos em arquivos com a extensão _.sql_. Isso vai ser necessário para que todos possam atualizar o banco de dados facilmente e quando quiserem, pois são arquivos que poderão ser importados no MySQL – banco de dados que iremos utilizar ao longo do projeto.
 
 São necessários apenas dois arquivos, localizados em _src/main/db_:
-* _**schema_db**_: além da definição do banco de dados (já está no arquivo), possui todas as queries apenas de _criação_ de tabelas (`CREATE TABLE tabela (...);`). Esse deve ser o primeiro script a ser importado, pois define a estrutura do banco de dados (e, logo após a importação, tudo é excluído);
-* _**popular_db.sql**_: contém todas as queries somente de _popular_ as tabelas, isto é, inserir dados nas tabelas (`INSERT INTO tabela (...) VALUES (...), (...), ..., (...);`). Note que isso não inclui registros que são feitos apenas durante o uso da aplicação, como as tarefas do produtor, os patrimônios, etc, mas haverá inserção de dados prévios, como tipos predefinidos de tarefas, preços de insumos, preços de frete para cada região possível, etc.
+* _**schema_db.sql**_: além da definição do banco de dados (já está no arquivo), possui todas as queries apenas de _criação_ de tabelas (`CREATE TABLE tabela (...);`). Esse deve ser o primeiro script a ser importado, pois define a estrutura do banco de dados (e, logo após a importação, tudo é excluído);
+* _**popular_db.sql**_: contém todas as queries que somente _populam_ as tabelas, isto é, inserem dados nas tabelas (`INSERT INTO tabela (...) VALUES (...), (...), ..., (...);`). Note que isso não inclui registros que são feitos apenas durante o uso da aplicação, como as tarefas do produtor, os patrimônios, etc, mas haverá inserção de dados prévios, como tipos predefinidos de tarefas, preços de insumos, preços de frete para cada região possível, etc.
 
 ### Outras recomendações
 
