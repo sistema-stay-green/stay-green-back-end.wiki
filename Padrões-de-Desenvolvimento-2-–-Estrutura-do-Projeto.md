@@ -178,6 +178,15 @@ db.senha = ${db.senha}
 O que está dentro de `${...}` é substituído pelas propriedades do perfil, e a classe `SQLConnectionFactory` consegue criar a conexão devidamente.
 Caso o computador onde você está executando o projeto tenha outro nome de usuário, outra senha ou até uma URL diferente, basta criar um perfil (_exemplo: daniel-local_). _**OBS:** é necessário construir novamente o projeto (clicando no martelo próximo ao botão de execução) para qualquer modificação no `pom.xml`_.
 
+### Banco de Dados
+
+A maior parte operações com o banco de dados serão feitas, como você já pôde perceber, com códigos Java.
+Entretanto, para a **criação de tabelas** e **inserção de dados predefinidos** (qualquer coisa que já era para estar no banco de dados desde o início), vai ser essencial colocar os comandos em arquivos com a extensão _.sql_. Isso vai ser necessário para que todos possam atualizar o banco de dados facilmente e quando quiserem, pois são arquivos que poderão ser importados no MySQL – banco de dados que iremos utilizar ao longo do projeto.
+
+São necessários apenas dois arquivos, localizados em _src/main/db_:
+* _**schema_db**_: além da definição do banco de dados (já está no arquivo), possui todas as queries apenas de _criação_ de tabelas (`CREATE TABLE tabela (...);`). Esse deve ser o primeiro script a ser importado, pois define a estrutura do banco de dados (e, logo após a importação, tudo é excluído);
+* _**popular_db.sql**_: contém todas as queries somente de _popular_ as tabelas, isto é, inserir dados nas tabelas (`INSERT INTO tabela (...) VALUES (...), (...), ..., (...);`). Note que isso não inclui registros que são feitos apenas durante o uso da aplicação, como as tarefas do produtor, os patrimônios, etc, mas haverá inserção de dados prévios, como tipos predefinidos de tarefas, preços de insumos, preços de frete para cada região possível, etc.
+
 ### Outras recomendações
 
 * Siga as [convenções de código](https://github.com/sistema-stay-green/stay-green-back-end/wiki/Padr%C3%B5es-de-Desenvolvimento-1-%E2%80%93-Conven%C3%A7%C3%B5es-de-Codifica%C3%A7%C3%A3o) do projeto;
@@ -204,6 +213,7 @@ public class MeuServlet extends HttpServlet {
 
 }
 ```
+* Sempre que criar uma tabela no _schema.sql_, defina o _encoding_ para UTF-8, da seguite forma: `CREATE TABLE tabela (...) DEFAULT CHARACTER SET utf8;`.
 * Caso tenha alguma dúvida (tenho quase certeza que terá), o Daniel tentará te ajudar.
 
 ***
