@@ -82,7 +82,7 @@ public class Produtor {
   @Id
   private Long idProdutor; // Prefira usar classes em vez de tipos primitivos
   private String nome;
-  private int idade;
+  private Integer idade;
   
   /* Recomendo que sempre crie um construtor em que seja possível informar
    * todos os atributos da classe, pois facilitará o uso futuro: */
