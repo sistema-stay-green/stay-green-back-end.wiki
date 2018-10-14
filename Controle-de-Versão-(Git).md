@@ -16,9 +16,7 @@ Prossiga apenas quando estiver mais familiarizado com o Git.
 
 ## Padrões para o projeto
 
-[Esta seção ainda está sendo feita. Mas é **muito** importante que vocês já aprendam a como trabalhar com o Git e com o GitHub]
-
-Será recomendado o uso do [GitKraken], uma interface gráfica para Git que faz a execução dos comandos e a visualização da árvore de desenvolvimento fique mais limpa e objetiva.
+Será recomendado o uso do [GitKraken](https://www.gitkraken.com/), uma interface gráfica para Git que faz a execução dos comandos e a visualização da árvore de desenvolvimento fique mais limpa e objetiva.
 
 Antes de tudo, clone os dois repositórios do projeto.
 
