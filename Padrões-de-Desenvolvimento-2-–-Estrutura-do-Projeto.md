@@ -86,7 +86,7 @@ public class Produtor {
   
   /* Recomendo que sempre crie um construtor em que seja possível informar
    * todos os atributos da classe, pois facilitará o uso futuro: */
-  public Produtor(Long idProdutor, String nome, int idade) {
+  public Produtor(Long idProdutor, String nome, Integer idade) {
     // ...
   }
 
