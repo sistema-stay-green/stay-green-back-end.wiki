@@ -13,16 +13,31 @@ Como essa parte conterá apenas arquivos e recursos voltados ao cliente, a estru
 * Separe os arquivos em pastas, de acordo com a sua função (_arquivos CSS em uma pasta, arquivos JavaScript em outra, etc_);
 * Dê nomes objetivos aos arquivos e que tenham relação direta com o seu conteúdo;
 * Analise sempre se será melhor utilizar caminho absoluto ou relativo em alguma parte do projeto para que não haja muitos problemas caso o arquivo atual ou recurso que está nesta localização, ao serem mudados de localização, não precisem de muitas alterações.
-* Será _muito_ importante criar uma forma fácil de fazer requisições AJAX, que serão a base de comunicação com o banco de dados. As páginas **não** vão ser baseadas em formulários, os quais serão praticamente inexistentes. _Minha sugestão:_ crie uma classe no JavaScript que tenha métodos estáticos que ofereçam uma interface de realização das requisições. Utilizar [Promises](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/Promise) facilitará ainda mais o processo. Exemplo de classe:
+* Será _muito_ importante criar uma forma fácil de fazer requisições AJAX, que serão a base de comunicação com o banco de dados. As páginas **não** vão ser baseadas em formulários, os quais serão praticamente inexistentes. Dessa forma, foi criada uma classe no JavaScript que tem métodos estáticos que ofereçam uma interface de realização das requisições AJAX (no nosso caso, apenas GET e POST). Será utilizada uma abordagem com [Promises](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/Promise). Veja alguns exemplos de uso da classe:
 ```javascript
-class Request {
-  static get(url, tipoResposta = 'json') {
-    // espera o recebimento dos dados e os retorna 
-  }
-  static post(url, tipoResposta) {
-    // ...
-  }
-}
+// Requisição simples:
+Request.get('caminho-para-o-servidor')
+    .then(function(resultado) {
+        /* Manipula os dados recebidos do servidor... */
+    });
+
+// Requisição tratando erro:
+Request.get('...')
+    .then(function(resultado) { ... })
+    .catch(function(erro) { /* Tramento do erro... */ });
+
+// Requisição POST com parâmetros fora da URL:
+Request.post('caminho-para-o-servidor', 'parametro1=valor1&parametro2=valor2')
+    .then(function(resultado) { ... });
+
+// Requsição POST enviando um objeto (requer mais trabalho para conversão no back-end):
+Request.post('caminho-para-o-servidor', dadoASerEnviado)
+    .then(function(resultado) { ... });
+
+// Exemplo usando funções de seta para um código mais sucinto:
+Request.get('...')
+    .then(res => /* ... */)
+    .catch(err => /* ... */);
 ```
 
 ## Back-end
