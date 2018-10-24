@@ -16,7 +16,7 @@ Como essa parte conterá apenas arquivos e recursos voltados ao cliente, a estru
 * Será _muito_ importante criar uma forma fácil de fazer requisições AJAX, que serão a base de comunicação com o banco de dados. As páginas **não** vão ser baseadas em formulários, os quais serão praticamente inexistentes. Dessa forma, foi criada uma classe no JavaScript que tem métodos estáticos que ofereçam uma interface de realização das requisições AJAX (no nosso caso, apenas GET e POST). Será utilizada uma abordagem com [Promises](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/Promise). Veja alguns exemplos de uso da classe:
 ```javascript
 // Requisição simples:
-Request.get('caminho-para-o-servidor')
+Request.get('caminho-para-o-servidor?parametro=valor')
     .then(function(resultado) {
         /* Manipula os dados recebidos do servidor... */
     });
