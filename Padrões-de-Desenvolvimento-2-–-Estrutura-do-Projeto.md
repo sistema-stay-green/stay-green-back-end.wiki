@@ -30,15 +30,13 @@ Request.get('...')
 Request.post('caminho-para-o-servidor', 'parametro1=valor1&parametro2=valor2')
     .then(function(resultado) { ... });
 
-// Requsição POST enviando um objeto (requer mais trabalho para conversão no back-end):
-Request.post('caminho-para-o-servidor', dadoASerEnviado)
-    .then(function(resultado) { ... });
-
 // Exemplo usando funções de seta para um código mais sucinto:
 Request.get('...')
     .then(res => /* ... */)
     .catch(err => /* ... */);
 ```
+
+**Atenção:** O método `post()` faz com que uma certa string seja enviada, mas ela não será reconhecida como parâmetros da requisição, mesmo se estiver em uma estrutura _"parametro1=valor1&parametro2=valor2"_, como mostra o exemplo. No back-end, a string enviada é lida através do `HttpServletRequest::getReader`, que funciona de forma semelhante ao `HttpServletResponse::getWriter`. Um método para converter a string para parâmetros já está sendo feita. Por enquanto, é preferível o uso do método `get()`.
 
 ## Back-end
 
